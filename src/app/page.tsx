@@ -56,6 +56,9 @@ export default function Home() {
 
         <footer className="mt-6">
           <Compartilhar url={site.url} titulo={site.nome} />
+          <p className="mt-4 border-t border-borda pt-5 text-sm text-apagado">
+            © {new Date().getFullYear()} Este site pertence a {site.nome}.
+          </p>
         </footer>
       </div>
     </div>

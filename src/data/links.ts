@@ -62,16 +62,6 @@ export const links: LinkDoQuadro[] = [
     ativo: true,
   },
   {
-    titulo: "GitHub",
-    descricao: "Meus códigos públicos.",
-    url: "https://github.com/samucagameplay",
-    grupo: "Redes e contato",
-    destaque: false,
-    icone: "github",
-    afiliado: false,
-    ativo: true,
-  },
-  {
     titulo: "E-mail",
     descricao: "samuel.felipe.2045@gmail.com",
     url: "mailto:samuel.felipe.2045@gmail.com",
