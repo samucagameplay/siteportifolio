@@ -1,13 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-lateral: #0f1113;
-  --color-fundo: #16191c;
-  --color-realce: #1e2226;
-  --color-borda: #30363c;
-  --color-claro: #eceef0;
-  --color-apagado: #a6adb5;
-  --color-foco: #8fb8f0;
+  --color-azul: #1f4bd1;
+  --color-fundo: #15181c;
+  --color-realce: #22272d;
+  --color-borda: #343b43;
+  --color-claro: #f1f3f5;
+  --color-apagado: #b3bac2;
   --font-sans: var(--font-plex-sans), system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
@@ -19,7 +18,22 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-foco);
+    outline: 3px solid #fff;
     outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* --cor vem do grupo do link, em src/data/links.ts. */
+  .item-titulo {
+    color: var(--cor);
+  }
+
+  .item-link:hover {
+    background: var(--cor);
+  }
+
+  .item-link:hover * {
+    color: var(--color-fundo);
   }
 }

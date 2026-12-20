@@ -2,20 +2,25 @@
  * Este é o único arquivo que você precisa editar para mudar os links.
  *
  * url:      vazia, o link aparece como "Em breve" e não é clicável
- * destaque: true mostra o link em um quadro com botão (use em um só)
+ * destaque: true mostra o link no bloco azul, com botão (use em um só)
  * botao:    texto do botão, só para o link em destaque
  * afiliado: true mostra "indicação", o aviso de comissão e põe os UTMs
  * ativo:    false esconde o link sem apagar
  *
+ * Cada grupo tem uma cor, definida logo abaixo. Use cores claras.
  * A ordem aqui é a ordem na página, dentro de cada grupo.
  */
-export const grupos = ["Comunidade", "Indicações", "Redes"] as const;
+export const grupos = {
+  Comunidade: "#9dbbff",
+  Indicações: "#f6bd55",
+  Redes: "#ff9a85",
+} as const;
 
 export interface LinkDoQuadro {
   titulo: string;
   descricao: string;
   url: string;
-  grupo: (typeof grupos)[number];
+  grupo: keyof typeof grupos;
   destaque: boolean;
   botao?: string;
   afiliado: boolean;

@@ -46,7 +46,13 @@ const itens: Item[] = links
     evento: `link-${apelido(link.titulo)}`,
   }));
 
-/** Só os grupos que têm algum link ativo. */
-export const gruposAtivos = grupos
-  .map((nome) => ({ nome, itens: itens.filter((item) => item.grupo === nome) }))
+export const destaques = itens.filter((item) => item.destaque);
+
+/** Só os grupos que têm algum link ativo fora do destaque. */
+export const gruposAtivos = Object.entries(grupos)
+  .map(([nome, cor]) => ({
+    nome,
+    cor,
+    itens: itens.filter((item) => item.grupo === nome && !item.destaque),
+  }))
   .filter((grupo) => grupo.itens.length > 0);
