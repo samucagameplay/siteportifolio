@@ -1,60 +1,34 @@
 import type { Metadata } from "next";
-
+import { Bricolage_Grotesque } from "next/font/google";
+import { site } from "@/data/site";
 import "./globals.css";
 
-
-
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+});
 
 export const metadata: Metadata = {
-  title: "Samuel Felipe Dev",
-  description: "Ta precisando de um dev? Me chama no whatsapp ou no email.",
-  keywords: ["Samuel Felipe", "Dev", "Full Stack", "Frontend", "Backend", "React", "Node.js", "Next.js", "Tailwind", "TypeScript", "JavaScript", "HTML", "CSS",
-    "landing page", "criar site", "desenvolvedor web", "desenvolvedor full stack", "desing"
-  ],
-  authors: [{ name: "Samuel Felipe", url: "https://www.samuelfelipedev.com.br" }],
-  creator: "Samuel Felipe",
-  publisher: "Samuel Felipe",
+  metadataBase: new URL(site.url),
+  title: "Samuel Felipe, sites e sistemas para empresas",
+  description:
+    "Faço sites e sistemas para empresas e ensino programação no Instagram. Veja meus projetos e me chame no WhatsApp.",
+  authors: [{ name: site.nome, url: site.url }],
+  icons: { icon: "/favicon.ico" },
   openGraph: {
-    title: "Samuel Felipe Dev",
-    description: "Ta precisando de um dev? Me chama no whatsapp ou no email.",
+    type: "website",
+    locale: "pt_BR",
+    siteName: site.nome,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Samuel Felipe Dev",
-    description: "Ta precisando de um dev? Me chama no whatsapp ou no email.",
-    images: ["https://www.samuelfelipe.com.br/og-image.png"],
-  },
-  icons: {
-    icon: "/favicon.ico",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
-  },
-
-  manifest: "/manifest.json",
-  alternates: {
-    canonical: "https://www.samuelfelipedev.com.br",
-  },
-
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR">
-      <body
-        className="bg-black"
-      >
-        {children}
-      </body>
+    <html lang="pt-BR" className={bricolage.variable}>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }
