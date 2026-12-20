@@ -1,107 +1,34 @@
 @import "tailwindcss";
 
 @theme {
-  --color-amarelo: #ffc83d;
-  --color-tinta: #17171f;
-  --color-azul: #2b4bf2;
-  --color-azul-claro: #e4eaff;
-  --color-cinza-claro: #f1f1f4;
-  --font-sans: var(--font-bricolage), system-ui, sans-serif;
+  --color-noite: #0b2f3a;
+  --color-faixa: #07232c;
+  --color-divisa: #2d5560;
+  --color-amarelo: #ffcf33;
+  --font-sans: var(--font-overpass), system-ui, sans-serif;
 }
 
 @layer base {
   body {
-    background: #fff;
-    color: var(--color-tinta);
-  }
-
-  h1,
-  h2,
-  h3 {
-    text-wrap: balance;
+    background: var(--color-noite);
+    color: #fff;
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-tinta);
-    outline-offset: 4px;
-  }
-
-  .fundo-escuro :focus-visible {
-    outline-color: #fff;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
+    outline: 3px solid #fff;
+    outline-offset: 3px;
   }
 }
 
-@utility conteudo {
-  margin-inline: auto;
-  width: min(100% - 2.5rem, 1200px);
-
-  @media (width >= 48rem) {
-    width: min(100% - 5rem, 1200px);
-  }
-}
-
-@utility botao {
-  display: inline-block;
-  border: 2px solid transparent;
-  border-radius: 10px;
-  padding: 0.95rem 1.6rem;
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.3;
-
-  @media (prefers-reduced-motion: no-preference) {
-    transition:
-      background-color 150ms,
-      color 150ms;
-  }
-}
-
-@utility botao-tinta {
-  background: var(--color-tinta);
-  color: #fff;
-
-  &:hover {
-    background: var(--color-azul);
-  }
-}
-
-@utility botao-contorno {
-  border-color: var(--color-tinta);
-
-  &:hover {
-    background: var(--color-tinta);
-    color: #fff;
-  }
-}
-
-@utility botao-amarelo {
-  background: var(--color-amarelo);
-  color: var(--color-tinta);
-
-  &:hover {
+@layer components {
+  .linha-do-quadro:hover {
     background: #fff;
+    color: var(--color-noite);
   }
-}
 
-@utility botao-branco {
-  background: #fff;
-  color: var(--color-tinta);
-
-  &:hover {
-    background: var(--color-tinta);
-    color: #fff;
+  /* Para dentro, porque a linha vai de uma borda à outra da tela. */
+  .linha-do-quadro:focus-visible {
+    outline-offset: -6px;
+    outline-color: currentColor;
   }
-}
-
-@utility titulo {
-  font-size: clamp(2.5rem, 4vw, 3rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
 }
