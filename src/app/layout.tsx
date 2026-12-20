@@ -1,34 +1,44 @@
-import type { Metadata } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Overpass } from "next/font/google";
+import Script from "next/script";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-bricolage",
-});
+const overpass = Overpass({ subsets: ["latin"], variable: "--font-overpass" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Samuel Felipe, sites e sistemas para empresas",
+  title: "Samuel Felipe: comunidade, indicações e redes",
   description:
-    "Faço sites e sistemas para empresas e ensino programação no Instagram. Veja meus projetos e me chame no WhatsApp.",
+    "O grupo da comunidade no Telegram, os produtos que eu indico e o meu Instagram.",
   authors: [{ name: site.nome, url: site.url }],
-  icons: { icon: "/favicon.ico" },
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "pt_BR",
     siteName: site.nome,
+    url: "/",
   },
   twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#0b2f3a" };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={bricolage.variable}>
-      <body className="font-sans antialiased">{children}</body>
+    <html lang="pt-BR" className={overpass.variable}>
+      <body className="font-sans antialiased">
+        {children}
+        {site.umamiId && (
+          <Script
+            src="https://cloud.umami.is/script.js"
+            data-website-id={site.umamiId}
+            data-domains="www.samuelfelipedev.com.br"
+          />
+        )}
+      </body>
     </html>
   );
 }
