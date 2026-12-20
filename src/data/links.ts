@@ -4,7 +4,7 @@
  * url:      vazia, o link aparece como "Em breve" e não é clicável
  * destaque: true mostra o link no bloco azul do topo (use em um só)
  * icone:    telegram, instagram, github, email, curso ou link
- * afiliado: true mostra "indicação", o aviso de comissão e põe os UTMs
+ * afiliado: true põe os UTMs e avisa o Google que o link é patrocinado
  * ativo:    false esconde o link sem apagar
  *
  * Cada grupo tem uma cor para o ícone, definida logo abaixo. Use cores claras.

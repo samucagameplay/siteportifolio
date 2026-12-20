@@ -21,11 +21,6 @@ export function Item({ item }: { item: DadosDoItem }) {
         <span className={`mt-0.5 block text-[0.9375rem] leading-snug ${apoio}`}>
           {item.descricao}
         </span>
-        {item.afiliado && (
-          <span className={`mt-2 block text-[0.8125rem] leading-snug ${apoio}`}>
-            Indicação. Ganho uma comissão se você comprar por este link.
-          </span>
-        )}
       </span>
       {item.url ? (
         <Icone
