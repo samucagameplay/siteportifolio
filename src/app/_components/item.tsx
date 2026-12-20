@@ -1,58 +1,61 @@
 import type { Item as DadosDoItem } from "@/data/grupos";
-
-function atributos(item: DadosDoItem) {
-  return {
-    href: item.endereco,
-    rel: item.afiliado ? "sponsored" : undefined,
-    "data-umami-event": item.evento,
-  };
-}
-
-/** O link principal, dentro do bloco azul. */
-export function ItemEmDestaque({ item }: { item: DadosDoItem }) {
-  return (
-    <section>
-      <h2 className="text-3xl font-semibold tracking-tight lg:text-4xl">
-        {item.titulo}
-      </h2>
-      <p className="mt-2 text-lg lg:text-xl">{item.descricao}</p>
-      {item.url ? (
-        <a
-          {...atributos(item)}
-          className="mt-6 inline-block rounded bg-white px-7 py-4 text-lg font-semibold text-azul hover:bg-fundo hover:text-white max-sm:w-full max-sm:text-center"
-        >
-          {item.botao ?? "Abrir"}
-        </a>
-      ) : (
-        <p className="mt-6 text-lg font-semibold">Em breve</p>
-      )}
-    </section>
-  );
-}
+import { Icone } from "./icone";
 
 export function Item({ item }: { item: DadosDoItem }) {
+  const { destaque } = item;
+  const apoio = destaque ? "text-white" : "text-apagado";
+
   const conteudo = (
     <>
-      <h3 className="item-titulo text-2xl font-semibold leading-tight tracking-tight lg:text-[2rem]">
-        {item.titulo}
-      </h3>
-      <p className="mt-2 max-w-xl lg:text-lg">{item.descricao}</p>
-      <p className="mt-3 font-mono text-sm text-apagado">
-        {item.url ? item.dominio : "Em breve"}
-        {item.afiliado && ", indicação"}
-      </p>
+      <span style={destaque ? undefined : { color: item.cor }}>
+        <Icone nome={item.icone} />
+      </span>
+      <span className="min-w-0 grow">
+        <span
+          className={`block leading-snug ${
+            destaque ? "text-lg font-semibold" : "font-medium"
+          }`}
+        >
+          {item.titulo}
+        </span>
+        <span className={`mt-0.5 block text-[0.9375rem] leading-snug ${apoio}`}>
+          {item.descricao}
+        </span>
+        {item.afiliado && (
+          <span className={`mt-2 block text-[0.8125rem] leading-snug ${apoio}`}>
+            Indicação. Ganho uma comissão se você comprar por este link.
+          </span>
+        )}
+      </span>
+      {item.url ? (
+        <Icone
+          nome="seta"
+          className={`${apoio} motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5`}
+        />
+      ) : (
+        <span className={`shrink-0 text-[0.9375rem] ${apoio}`}>Em breve</span>
+      )}
     </>
   );
-  const espaco = "block px-5 py-6 sm:px-10 lg:px-16 lg:py-8";
 
-  return item.url ? (
+  const forma = `flex gap-4 px-5 ${
+    destaque ? "items-center rounded-xl bg-azul py-5 text-white" : "py-[1.125rem]"
+  }`;
+
+  if (!item.url) return <div className={forma}>{conteudo}</div>;
+
+  return (
     <a
-      {...atributos(item)}
-      className={`item-link ${espaco} focus-visible:-outline-offset-4`}
+      href={item.endereco}
+      rel={item.afiliado ? "sponsored" : undefined}
+      data-umami-event={item.evento}
+      className={`group ${forma} ${
+        destaque
+          ? "hover:bg-azul-escuro"
+          : "hover:bg-realce focus-visible:-outline-offset-2"
+      }`}
     >
       {conteudo}
     </a>
-  ) : (
-    <div className={espaco}>{conteudo}</div>
   );
 }

@@ -2,7 +2,7 @@ import { grupos, links, type LinkDoQuadro } from "./links";
 
 export interface Item extends LinkDoQuadro {
   endereco: string;
-  dominio: string;
+  cor: string;
   evento: string;
 }
 
@@ -41,18 +41,14 @@ const itens: Item[] = links
   .map((link) => ({
     ...link,
     endereco: comUtm(link),
-    dominio: link.url ? new URL(link.url).hostname.replace(/^www\./, "") : "",
+    cor: grupos[link.grupo],
     // O Umami aceita até 50 caracteres no nome do evento.
     evento: `link-${apelido(link.titulo)}`,
   }));
 
 export const destaques = itens.filter((item) => item.destaque);
 
-/** Só os grupos que têm algum link ativo fora do destaque. */
-export const gruposAtivos = Object.entries(grupos)
-  .map(([nome, cor]) => ({
-    nome,
-    cor,
-    itens: itens.filter((item) => item.grupo === nome && !item.destaque),
-  }))
-  .filter((grupo) => grupo.itens.length > 0);
+/** Os demais links, na ordem dos grupos. */
+export const lista = Object.keys(grupos).flatMap((nome) =>
+  itens.filter((item) => item.grupo === nome && !item.destaque),
+);

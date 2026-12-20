@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { IBM_Plex_Sans } from "next/font/google";
 import Script from "next/script";
 import { site } from "@/data/site";
 import "./globals.css";
@@ -10,13 +10,6 @@ const plexSans = IBM_Plex_Sans({
   variable: "--font-plex-sans",
 });
 
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-plex-mono",
-  // Só aparece em detalhes pequenos, então não disputa o carregamento.
-  preload: false,
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -34,13 +27,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#1f4bd1" };
+export const viewport: Viewport = { themeColor: "#121316" };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${plexSans.variable} ${plexMono.variable}`}>
+    <html lang="pt-BR" className={plexSans.variable}>
       <body className="font-sans antialiased">
         {children}
         {site.umamiId && (
