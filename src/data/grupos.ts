@@ -48,7 +48,10 @@ const itens: Item[] = links
 
 export const destaques = itens.filter((item) => item.destaque);
 
-/** Os demais links, na ordem dos grupos. */
-export const lista = Object.keys(grupos).flatMap((nome) =>
-  itens.filter((item) => item.grupo === nome && !item.destaque),
-);
+/** Só os grupos que têm algum link ativo fora do destaque. */
+export const gruposAtivos = Object.keys(grupos)
+  .map((nome) => ({
+    nome,
+    itens: itens.filter((item) => item.grupo === nome && !item.destaque),
+  }))
+  .filter((grupo) => grupo.itens.length > 0);

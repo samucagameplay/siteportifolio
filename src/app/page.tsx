@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { destaques, lista } from "@/data/grupos";
+import { destaques, gruposAtivos } from "@/data/grupos";
 import { site } from "@/data/site";
 import foto from "../../public/foto.png";
 import { Compartilhar } from "./_components/compartilhar";
+import { Conceito } from "./_components/conceito";
 import { Item } from "./_components/item";
 
 export default function Home() {
@@ -29,15 +30,28 @@ export default function Home() {
           {destaques.map((item) => (
             <Item key={item.titulo} item={item} />
           ))}
-          {lista.length > 0 && (
-            <ul className="divide-y divide-borda overflow-hidden rounded-xl border border-borda bg-painel">
-              {lista.map((item) => (
-                <li key={item.titulo}>
-                  <Item item={item} />
-                </li>
-              ))}
-            </ul>
-          )}
+          {gruposAtivos.map((grupo, indice) => (
+            <section
+              key={grupo.nome}
+              aria-labelledby={`grupo-${indice}`}
+              className="pt-5"
+            >
+              <h2
+                id={`grupo-${indice}`}
+                className="text-[0.9375rem] font-medium text-apagado"
+              >
+                {grupo.nome}
+              </h2>
+              <ul className="mt-2.5 divide-y divide-borda overflow-hidden rounded-xl border border-borda bg-painel">
+                {grupo.itens.map((item) => (
+                  <li key={item.titulo}>
+                    <Item item={item} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+          <Conceito />
         </main>
 
         <footer className="mt-6">

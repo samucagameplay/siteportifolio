@@ -3,7 +3,7 @@
  *
  * url:      vazia, o link aparece como "Em breve" e não é clicável
  * destaque: true mostra o link no bloco azul do topo (use em um só)
- * icone:    telegram, instagram, curso ou link
+ * icone:    telegram, instagram, github, email, curso ou link
  * afiliado: true mostra "indicação", o aviso de comissão e põe os UTMs
  * ativo:    false esconde o link sem apagar
  *
@@ -13,7 +13,7 @@
 export const grupos = {
   Comunidade: "#9dbbff",
   Indicações: "#f6bd55",
-  Redes: "#ff9a85",
+  "Redes e contato": "#ff9a85",
 } as const;
 
 export interface LinkDoQuadro {
@@ -22,7 +22,7 @@ export interface LinkDoQuadro {
   url: string;
   grupo: keyof typeof grupos;
   destaque: boolean;
-  icone: "telegram" | "instagram" | "curso" | "link";
+  icone: "telegram" | "instagram" | "github" | "email" | "curso" | "link";
   afiliado: boolean;
   ativo: boolean;
 }
@@ -55,9 +55,29 @@ export const links: LinkDoQuadro[] = [
     descricao:
       "Um conceito de programação por vídeo, explicado de um jeito simples.",
     url: "https://www.instagram.com/samuelfelipe.dev/",
-    grupo: "Redes",
+    grupo: "Redes e contato",
     destaque: false,
     icone: "instagram",
+    afiliado: false,
+    ativo: true,
+  },
+  {
+    titulo: "GitHub",
+    descricao: "Meus códigos públicos.",
+    url: "https://github.com/samucagameplay",
+    grupo: "Redes e contato",
+    destaque: false,
+    icone: "github",
+    afiliado: false,
+    ativo: true,
+  },
+  {
+    titulo: "E-mail",
+    descricao: "samuel.felipe.2045@gmail.com",
+    url: "mailto:samuel.felipe.2045@gmail.com",
+    grupo: "Redes e contato",
+    destaque: false,
+    icone: "email",
     afiliado: false,
     ativo: true,
   },
