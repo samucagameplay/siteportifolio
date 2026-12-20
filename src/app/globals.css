@@ -7,6 +7,9 @@
   --color-borda: #2c3036;
   --color-claro: #f2f3f5;
   --color-apagado: #a4abb4;
+  --color-corpo: #d3d7dc;
+  --color-campo: #6c757f;
+  --color-link: #9dbbff;
   --color-azul: #2b55de;
   --color-azul-escuro: #2348c2;
   --font-sans: var(--font-plex-sans), system-ui, sans-serif;

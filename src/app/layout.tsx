@@ -21,17 +21,19 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Samuel Felipe: comunidade, indicações e redes",
+  title: {
+    default: "Samuel Felipe Dev: programação, sites e sistemas",
+    template: "%s | Samuel Felipe",
+  },
   description:
-    "O grupo da comunidade no Telegram, os produtos que eu indico e o meu Instagram.",
+    "Samuel Felipe é desenvolvedor, ensina programação no Instagram e faz sites e sistemas web. Veja os links, aprenda um conceito e peça um orçamento.",
   authors: [{ name: site.nome, url: site.url }],
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "pt_BR",
     siteName: site.nome,
-    url: "/",
   },
+  verification: { google: site.googleVerificacao || undefined },
   twitter: { card: "summary_large_image" },
 };
 

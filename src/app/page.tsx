@@ -1,14 +1,38 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import { conceitos } from "@/data/conceitos";
 import { destaques, gruposAtivos } from "@/data/grupos";
 import { site } from "@/data/site";
 import foto from "../../public/foto.png";
 import { Compartilhar } from "./_components/compartilhar";
 import { Conceito } from "./_components/conceito";
+import {
+  DadosEstruturados,
+  pessoa,
+} from "./_components/dados-estruturados";
 import { Item } from "./_components/item";
+import { FormularioDeOrcamento } from "./_components/orcamento";
+import { Rodape } from "./_components/pagina";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
     <div className="flex min-h-dvh px-5 py-12">
+      <DadosEstruturados
+        dados={[
+          {
+            "@type": "WebSite",
+            name: site.nome,
+            alternateName: "Samuel Felipe Dev",
+            url: site.url,
+            inLanguage: "pt-BR",
+          },
+          { "@type": "ProfilePage", url: site.url, mainEntity: pessoa },
+        ]}
+      />
       <div className="m-auto w-full max-w-[33rem] max-sm:mt-0">
         <header className="flex items-center gap-4">
           <Image
@@ -51,15 +75,32 @@ export default function Home() {
               </ul>
             </section>
           ))}
-          <Conceito />
+          <section
+            id="orcamento"
+            aria-labelledby="titulo-orcamento"
+            className="pt-5"
+          >
+            <h2
+              id="titulo-orcamento"
+              className="mb-2.5 text-[0.9375rem] font-medium text-apagado"
+            >
+              Peça um orçamento
+            </h2>
+            <FormularioDeOrcamento />
+          </section>
+          <Conceito
+            conceitos={conceitos.map(({ slug, titulo, texto, codigo }) => ({
+              slug,
+              titulo,
+              texto,
+              codigo,
+            }))}
+          />
         </main>
 
-        <footer className="mt-6">
+        <Rodape>
           <Compartilhar url={site.url} titulo={site.nome} />
-          <p className="mt-4 border-t border-borda pt-5 text-sm text-apagado">
-            © {new Date().getFullYear()} Este site pertence a {site.nome}.
-          </p>
-        </footer>
+        </Rodape>
       </div>
     </div>
   );

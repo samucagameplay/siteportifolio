@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { conceitos } from "@/data/conceitos";
+import type { Conceito as Dados } from "@/data/conceitos";
+import { Codigo } from "./codigo";
 
-export function Conceito() {
+export function Conceito({ conceitos }: { conceitos: Pick<Dados, "slug" | "titulo" | "texto" | "codigo">[] }) {
   const [indice, setIndice] = useState(0);
 
   return (
@@ -19,7 +21,7 @@ export function Conceito() {
           type="button"
           onClick={() => setIndice((indice + 1) % conceitos.length)}
           data-umami-event="outro-conceito"
-          className="cursor-pointer py-1 text-[0.9375rem] font-medium text-[#9dbbff] underline-offset-4 hover:underline"
+          className="cursor-pointer py-1 text-[0.9375rem] font-medium text-link underline-offset-4 hover:underline"
         >
           Ver outro
         </button>
@@ -31,7 +33,7 @@ export function Conceito() {
       >
         {conceitos.map((conceito, i) => (
           <div
-            key={conceito.titulo}
+            key={conceito.slug}
             className={`col-start-1 row-start-1 flex min-w-0 flex-col justify-between ${
               i === indice ? "" : "invisible"
             }`}
@@ -41,22 +43,18 @@ export function Conceito() {
               <p className="mt-1 text-[0.9375rem] leading-snug text-apagado">
                 {conceito.texto}
               </p>
+              <Link
+                href={`/conceitos/${conceito.slug}`}
+                prefetch={false}
+                className="mt-2 inline-block py-1 text-[0.9375rem] font-medium text-link underline-offset-4 hover:underline"
+              >
+                Ler explicação completa
+                <span className="sr-only">: {conceito.titulo}</span>
+              </Link>
             </div>
-            <pre className="min-h-[6.6rem] overflow-x-auto border-t border-borda bg-fundo px-5 py-4 font-mono text-[0.8125rem] leading-relaxed sm:text-sm">
-              <code>
-                {conceito.codigo.split("\n").map((linha) => {
-                  const [codigo, comentario] = linha.split("//");
-                  return (
-                    <span key={linha} className="block">
-                      {codigo}
-                      {comentario && (
-                        <span className="text-[#f6bd55]">{`//${comentario}`}</span>
-                      )}
-                    </span>
-                  );
-                })}
-              </code>
-            </pre>
+            <Codigo className="min-h-[6.6rem] border-t border-borda bg-fundo">
+              {conceito.codigo}
+            </Codigo>
           </div>
         ))}
       </div>
