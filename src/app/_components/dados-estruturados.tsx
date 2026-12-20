@@ -10,7 +10,7 @@ export const pessoa = {
   image: `${site.url}/foto.png`,
   jobTitle: "Desenvolvedor de software",
   email: `mailto:${site.email}`,
-  sameAs: [site.instagram],
+  sameAs: [site.instagram, site.telegram],
 };
 
 export function DadosEstruturados({ dados }: { dados: object[] }) {

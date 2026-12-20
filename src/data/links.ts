@@ -29,9 +29,9 @@ export interface LinkDoQuadro {
 
 export const links: LinkDoQuadro[] = [
   {
-    titulo: "Grupo no Telegram",
-    descricao: "O ponto de encontro da comunidade.",
-    url: "",
+    titulo: "Canal no Telegram",
+    descricao: "Códigos dos vídeos, exercícios e avisos de aula nova.",
+    url: "https://t.me/samuelfelipedev",
     grupo: "Comunidade",
     destaque: true,
     icone: "telegram",
