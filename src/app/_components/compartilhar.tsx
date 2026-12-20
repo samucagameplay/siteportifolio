@@ -43,10 +43,10 @@ export function Compartilhar({ url, titulo }: { url: string; titulo: string }) {
   }
 
   const botao =
-    "cursor-pointer py-3 font-bold underline decoration-2 underline-offset-6 hover:no-underline";
+    "cursor-pointer rounded border border-borda px-3 py-2 text-sm hover:border-apagado hover:bg-realce";
 
   return (
-    <div className="flex flex-wrap items-center gap-x-7">
+    <div className="flex flex-wrap items-center gap-2">
       <button
         type="button"
         onClick={aoCopiar}
@@ -65,7 +65,7 @@ export function Compartilhar({ url, titulo }: { url: string; titulo: string }) {
           Compartilhar
         </button>
       )}
-      <p role="status">{aviso}</p>
+      <p role="status" className="text-sm text-apagado">{aviso}</p>
     </div>
   );
 }

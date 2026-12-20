@@ -1,12 +1,13 @@
 /**
  * Este é o único arquivo que você precisa editar para mudar os links.
  *
- * url:      vazia, a linha aparece como "em breve" e não é clicável
- * destaque: true deixa a linha grande e amarela (use em um link só)
+ * url:      vazia, o link aparece como "Em breve" e não é clicável
+ * destaque: true mostra o link em um quadro com botão (use em um só)
+ * botao:    texto do botão, só para o link em destaque
  * afiliado: true mostra "indicação", o aviso de comissão e põe os UTMs
  * ativo:    false esconde o link sem apagar
  *
- * A ordem aqui é a ordem na página. A numeração é automática.
+ * A ordem aqui é a ordem na página, dentro de cada grupo.
  */
 export const grupos = ["Comunidade", "Indicações", "Redes"] as const;
 
@@ -16,6 +17,7 @@ export interface LinkDoQuadro {
   url: string;
   grupo: (typeof grupos)[number];
   destaque: boolean;
+  botao?: string;
   afiliado: boolean;
   ativo: boolean;
 }
@@ -27,6 +29,7 @@ export const links: LinkDoQuadro[] = [
     url: "",
     grupo: "Comunidade",
     destaque: true,
+    botao: "Entrar no grupo",
     afiliado: false,
     ativo: true,
   },

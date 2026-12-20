@@ -6,7 +6,7 @@ Página de links do Samuel Felipe, feita com Next.js e Tailwind.
 
 Edite só o arquivo `src/data/links.ts`. Cada link tem título, descrição, URL, grupo, destaque, afiliado e ativo. O significado de cada campo está explicado no começo do arquivo.
 
-A frase do topo e o código do Umami ficam em `src/data/site.ts`.
+A frase do topo, as tecnologias e o código do Umami ficam em `src/data/site.ts`.
 
 ## Testar no computador
 

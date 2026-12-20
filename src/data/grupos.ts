@@ -1,8 +1,8 @@
 import { grupos, links, type LinkDoQuadro } from "./links";
 
-export interface Linha extends LinkDoQuadro {
-  numero: string;
+export interface Item extends LinkDoQuadro {
   endereco: string;
+  dominio: string;
   evento: string;
 }
 
@@ -36,22 +36,17 @@ function comUtm(link: LinkDoQuadro) {
   return url.toString();
 }
 
-const ativos = grupos.flatMap((grupo) =>
-  links.filter((link) => link.ativo && link.grupo === grupo),
-);
-
-const linhas: Linha[] = ativos.map((link, indice) => ({
-  ...link,
-  numero: String(indice + 1).padStart(2, "0"),
-  endereco: comUtm(link),
-  // O Umami aceita até 50 caracteres no nome do evento.
-  evento: `link-${apelido(link.titulo)}`,
-}));
+const itens: Item[] = links
+  .filter((link) => link.ativo)
+  .map((link) => ({
+    ...link,
+    endereco: comUtm(link),
+    dominio: link.url ? new URL(link.url).hostname.replace(/^www\./, "") : "",
+    // O Umami aceita até 50 caracteres no nome do evento.
+    evento: `link-${apelido(link.titulo)}`,
+  }));
 
 /** Só os grupos que têm algum link ativo. */
-export const quadro = grupos
-  .map((nome) => ({
-    nome,
-    linhas: linhas.filter((linha) => linha.grupo === nome),
-  }))
-  .filter((grupo) => grupo.linhas.length > 0);
+export const gruposAtivos = grupos
+  .map((nome) => ({ nome, itens: itens.filter((item) => item.grupo === nome) }))
+  .filter((grupo) => grupo.itens.length > 0);

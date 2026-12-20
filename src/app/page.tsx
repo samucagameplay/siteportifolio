@@ -1,67 +1,75 @@
-import Image from "next/image";
-import { quadro } from "@/data/quadro";
+import { gruposAtivos } from "@/data/grupos";
 import { site } from "@/data/site";
-import personagem from "../../public/personagem-recortado.png";
 import { Compartilhar } from "./_components/compartilhar";
-import { Linha } from "./_components/linha";
+import { Item, ItemEmDestaque } from "./_components/item";
 
 export default function Home() {
   return (
-    <div className="flex min-h-dvh flex-col">
-      <main className="grow">
-        {/* O personagem fica apoiado na borda de cima do quadro. */}
-        <header className="flex items-end justify-between gap-4 px-5 pt-8 md:px-10 lg:px-16 lg:pt-10">
-          <div className="pb-7 lg:pb-12">
-            <h1 className="text-[clamp(2.9rem,11vw,9.5rem)] font-black leading-[0.88] tracking-[-0.045em]">
-              {site.nome}
-            </h1>
-            {site.frase && (
-              <p className="mt-4 max-w-xl text-lg leading-snug lg:text-2xl">
-                {site.frase}
-              </p>
-            )}
-          </div>
-          <Image
-            src={personagem}
-            alt="Desenho de Samuel Felipe, de óculos redondos, boné virado para trás e fones no pescoço."
-            preload
-            sizes="(min-width: 1024px) 320px, 38vw"
-            className="h-auto w-[38%] max-w-80 shrink-0"
-          />
-        </header>
+    // No computador: quem eu sou à esquerda, os links à direita.
+    <div className="min-h-dvh lg:grid lg:grid-cols-[minmax(22rem,30%)_1fr] lg:grid-rows-[auto_1fr]">
+      <header className="bg-lateral px-5 pb-8 pt-10 sm:px-10 lg:border-r lg:border-borda lg:px-12 lg:pt-20">
+        <h1 className="text-[2.5rem] font-semibold leading-none tracking-[-0.03em] lg:text-5xl">
+          {site.nome}
+        </h1>
+        {site.frase && (
+          <p className="mt-4 max-w-[30ch] text-lg leading-snug text-apagado">
+            {site.frase}
+          </p>
+        )}
+      </header>
 
-        {quadro.map((grupo) => {
-          const id = `grupo-${grupo.nome.toLowerCase()}`;
-          return (
-            <section key={grupo.nome} aria-labelledby={id}>
-              <div className="flex flex-col gap-x-8 gap-y-1 bg-faixa px-5 py-3 md:px-10 lg:flex-row lg:justify-between lg:px-16">
-                <h2 id={id} className="text-lg font-bold">
+      <main className="border-t border-borda px-5 py-10 sm:px-10 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:border-t-0 lg:px-20 lg:py-20">
+        <div className="max-w-4xl space-y-12 lg:space-y-14">
+          {gruposAtivos.map((grupo) => {
+            const id = `grupo-${grupo.nome.toLowerCase()}`;
+            const destaques = grupo.itens.filter((item) => item.destaque);
+            const outros = grupo.itens.filter((item) => !item.destaque);
+            return (
+              <section key={grupo.nome} aria-labelledby={id}>
+                <h2 id={id} className="font-medium text-apagado">
                   {grupo.nome}
                 </h2>
-                {grupo.linhas.some((linha) => linha.afiliado) && (
-                  <p className="lg:text-right">
-                    Links de afiliado: se você comprar por eles, eu ganho uma
+                {grupo.itens.some((item) => item.afiliado) && (
+                  <p className="mt-1 text-sm text-apagado">
+                    Links de afiliado. Se você comprar por eles, eu ganho uma
                     comissão.
                   </p>
                 )}
-              </div>
-              <ul className="divide-y divide-divisa">
-                {grupo.linhas.map((linha) => (
-                  <li key={linha.numero}>
-                    <Linha linha={linha} />
-                  </li>
+                {destaques.map((item) => (
+                  <div key={item.titulo} className="mt-4">
+                    <ItemEmDestaque item={item} />
+                  </div>
                 ))}
-              </ul>
-            </section>
-          );
-        })}
+                {outros.length > 0 && (
+                  <ul className="mt-4 divide-y divide-borda border-y border-borda">
+                    {outros.map((item) => (
+                      <li key={item.titulo}>
+                        <Item item={item} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            );
+          })}
+        </div>
       </main>
 
-      <footer className="flex flex-col gap-x-8 gap-y-2 border-t border-divisa px-5 py-5 md:flex-row md:items-center md:justify-between md:px-10 lg:px-16">
-        <Compartilhar url={site.url} titulo={site.nome} />
-        <p>
-          {site.nome}, {new Date().getFullYear()}
-        </p>
+      <footer className="flex flex-col justify-between gap-10 border-t border-borda bg-lateral px-5 py-8 sm:px-10 lg:col-start-1 lg:row-start-2 lg:border-r lg:border-t-0 lg:px-12 lg:pb-12 lg:pt-6">
+        <div>
+          <h2 className="font-medium">Trabalho com</h2>
+          <ul className="mt-3 grid max-w-sm grid-cols-2 gap-x-6 gap-y-1.5 font-mono text-sm text-apagado">
+            {site.tecnologias.map((tecnologia) => (
+              <li key={tecnologia}>{tecnologia}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="space-y-5">
+          <Compartilhar url={site.url} titulo={site.nome} />
+          <p className="text-sm text-apagado">
+            {site.nome}, {new Date().getFullYear()}
+          </p>
+        </div>
       </footer>
     </div>
   );
