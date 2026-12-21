@@ -9,6 +9,12 @@ const desenhos: Record<Item["icone"] | "seta", React.ReactNode> = {
       <path d="M16.8 7.2h.01" strokeWidth="2.4" />
     </>
   ),
+  youtube: (
+    <>
+      <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
+      <path d="m10 9.2 5 2.8-5 2.8V9.2Z" />
+    </>
+  ),
   github: (
     <path
       fill="currentColor"

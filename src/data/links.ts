@@ -3,7 +3,7 @@
  *
  * url:      vazia, o link aparece como "Em breve" e não é clicável
  * destaque: true mostra o link no bloco azul do topo (use em um só)
- * icone:    telegram, instagram, github, email, curso ou link
+ * icone:    telegram, instagram, youtube, github, email, curso ou link
  * afiliado: true põe os UTMs e avisa o Google que o link é patrocinado
  * ativo:    false esconde o link sem apagar
  *
@@ -22,7 +22,14 @@ export interface LinkDoQuadro {
   url: string;
   grupo: keyof typeof grupos;
   destaque: boolean;
-  icone: "telegram" | "instagram" | "github" | "email" | "curso" | "link";
+  icone:
+    | "telegram"
+    | "instagram"
+    | "youtube"
+    | "github"
+    | "email"
+    | "curso"
+    | "link";
   afiliado: boolean;
   ativo: boolean;
 }
@@ -58,6 +65,16 @@ export const links: LinkDoQuadro[] = [
     grupo: "Redes e contato",
     destaque: false,
     icone: "instagram",
+    afiliado: false,
+    ativo: true,
+  },
+  {
+    titulo: "YouTube",
+    descricao: "Vídeos sobre programação.",
+    url: "https://www.youtube.com/@samuelfelipedev",
+    grupo: "Redes e contato",
+    destaque: false,
+    icone: "youtube",
     afiliado: false,
     ativo: true,
   },

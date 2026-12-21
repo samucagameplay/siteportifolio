@@ -10,6 +10,7 @@ export const site = {
   email: "samuel.felipe.2045@gmail.com",
   instagram: "https://www.instagram.com/samuelfelipe.dev/",
   telegram: "https://t.me/samuelfelipedev",
+  youtube: "https://www.youtube.com/@samuelfelipedev",
   /** Número que recebe os pedidos de orçamento, com 55 e DDD. */
   whatsapp: "5514997845687",
 };
