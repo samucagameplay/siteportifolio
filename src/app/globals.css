@@ -1,29 +1,52 @@
 @import "tailwindcss";
 
-@theme {
-  --color-fundo: #121316;
-  --color-painel: #1a1c20;
-  --color-realce: #23262b;
-  --color-borda: #2c3036;
-  --color-claro: #f2f3f5;
-  --color-apagado: #a4abb4;
-  --color-corpo: #d3d7dc;
-  --color-campo: #6c757f;
-  --color-link: #9dbbff;
-  --color-azul: #2b55de;
-  --color-azul-escuro: #2348c2;
-  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+@theme inline {
+  --color-bg: #121314;
+  --color-surface: #1c1d1f;
+  --color-surface-2: #242527;
+  --color-line: #2a2b2d;
+  --color-text: #f5f5f5;
+  --color-muted: #a1a5ab;
+  --color-brand: #7ef29a;
+  --color-brand-strong: #5fe082;
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
 }
 
-@layer base {
-  body {
-    background: var(--color-fundo);
-    color: var(--color-claro);
-  }
+html {
+  scroll-behavior: smooth;
+}
 
-  :focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 2px;
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.card-glow {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-top: 2px solid var(--color-brand);
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-blink {
+    animation: none;
   }
 }
