@@ -5,6 +5,7 @@ import { ConceptCards } from "./concept-cards";
 const navLinks = [
   { label: "Conteúdo", href: "#conteudo" },
   { label: "E-book grátis", href: "#ebook" },
+  { label: "Curso", href: "#curso" },
   { label: "Serviços", href: "#servicos" },
 ];
 
@@ -311,7 +312,92 @@ function Ebook() {
   );
 }
 
-const WHATSAPP_NUMBER = "5514997845687";
+const COURSE_URL = "https://go.hotmart.com/Q109085416V?src=site";
+
+const courseItems = [
+  "Para quem já programa um pouco e quer ir mais longe",
+  "Curso do Sujeito Programador, vendido pela Hotmart",
+  "A assinatura do Claude é paga à parte",
+];
+
+function Course() {
+  return (
+    <section id="curso" className="scroll-mt-4 bg-surface-2">
+      <div className="mx-auto max-w-[1208px] px-6 py-20">
+        <div className="card-glow rounded-3xl p-6 md:p-8">
+          <div className="flex items-center justify-between">
+            <div className="flex gap-1.5">
+              <span className="size-3 rounded-full bg-[#ef6b5b]" />
+              <span className="size-3 rounded-full bg-[#f4bf4f]" />
+              <span className="size-3 rounded-full bg-[#61c454]" />
+            </div>
+            <span className="rounded-full bg-brand/10 px-3 py-1 font-mono text-xs font-bold text-brand">
+              INDICAÇÃO
+            </span>
+          </div>
+
+          <div className="mt-8 grid items-center gap-8 lg:grid-cols-[1fr_400px]">
+            <div>
+              <p className="font-mono text-xs font-bold text-brand">
+                {"// CURSO QUE EU RECOMENDO"}
+              </p>
+              <h2 className="mt-3 text-3xl leading-tight font-extrabold tracking-tight md:text-[40px]">
+                Formação Claude Code, do Sujeito Programador
+              </h2>
+              <p className="mt-4 max-w-xl text-muted">
+                Quando você já tiver o básico, esse é o próximo passo que eu
+                indico pra programar com IA de verdade.
+              </p>
+              <a
+                href={COURSE_URL}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                className="mt-7 inline-flex items-center gap-3 rounded-2xl bg-brand px-6 py-4 text-[15px] font-bold text-bg transition-colors hover:bg-brand-strong"
+              >
+                Conhecer o curso
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2.2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="size-4"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+            </div>
+
+            <ul className="flex flex-col gap-5 rounded-2xl bg-surface-2 p-6">
+              {courseItems.map((item) => (
+                <li key={item} className="flex gap-3 text-[15px] leading-snug font-semibold">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="mt-0.5 size-[18px] shrink-0 text-brand"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M8 12.5l2.5 2.5L16 9.5" />
+                  </svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const WHATSAPP_NUMBER ="5514997845687";
 const WHATSAPP_URL = WHATSAPP_NUMBER
   ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
       "Olá! Vim pelo site e quero um orçamento.",
@@ -367,7 +453,7 @@ const services = [
 
 function Services() {
   return (
-    <section id="servicos" className="scroll-mt-4 bg-surface-2">
+    <section id="servicos" className="scroll-mt-4 bg-[#1b1d1e]">
       <div className="mx-auto max-w-[1208px] px-6 py-20">
         <div className="grid items-center gap-10 md:grid-cols-[1fr_320px]">
           <div>
@@ -497,6 +583,7 @@ export default function Home() {
         <Highlights />
         <Content />
         <Ebook />
+        <Course />
         <Services />
       </main>
       <Footer />
